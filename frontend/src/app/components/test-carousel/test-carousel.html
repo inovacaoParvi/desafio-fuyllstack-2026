@@ -1,0 +1,41 @@
+<div class="test-container">
+  <h2>Teste de Carrossel Isolado</h2>
+  <p>Tente rolar clicando nas bolinhas abaixo.</p>
+
+  <div class="carousel-box">
+    <div
+      #carouselRef
+      class="custom-slider"
+      (scroll)="onScroll($event)"
+      (mousedown)="onMouseDown($event)"
+      (mouseleave)="onMouseLeave()"
+      (mouseup)="onMouseUp()"
+      (mousemove)="onMouseMove($event)"
+    >
+      <div class="custom-slide-item">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"
+          alt="Porsche"
+        />
+      </div>
+      <div class="custom-slide-item">
+        <img
+          src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600"
+          alt="Chevrolet"
+        />
+      </div>
+      <div class="custom-slide-item">
+        <img
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
+          alt="Lamborghini"
+        />
+      </div>
+    </div>
+
+    <div class="test-dots">
+      @for (item of [0, 1, 2]; track $index; let i = $index) {
+        <span class="dot" [class.active]="activeIndex === i" (click)="goToIndex(i)"></span>
+      }
+    </div>
+  </div>
+</div>

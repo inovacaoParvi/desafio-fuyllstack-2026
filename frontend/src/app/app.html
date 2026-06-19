@@ -1,0 +1,10 @@
+<div class="app-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+    <app-car-list #carList (addClick)="onOpenAddModal()" (editClick)="onOpenEditModal($event)">
+    </app-car-list>
+  </main>
+
+  <app-car-modal #carModal (saved)="onCarSaved()"> </app-car-modal>
+</div>

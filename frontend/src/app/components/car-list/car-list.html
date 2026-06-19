@@ -1,0 +1,80 @@
+<div class="container-fluid p-0">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="dashboard-title">Veículos Disponíveis</h2>
+    <button (click)="onAddVehicle()" class="btn btn-add-vehicle d-flex align-items-center gap-2">
+      <i class="bi bi-plus-lg"></i>
+      Adicionar veículo
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading" class="custom-cars-grid">
+    <div class="grid-item" *ngFor="let car of cars">
+      <div class="card car-card h-100">
+        <div class="position-relative w-100">
+          <div class="card-img-container">
+            <div
+              [id]="'carousel-' + car.id"
+              #carouselRef
+              class="custom-slider"
+              (scroll)="onScrollCarousel($event, car.id)"
+              (mousedown)="onMouseDown($event, carouselRef, car.id)"
+              (mouseleave)="onMouseLeave(carouselRef, car.id)"
+              (mouseup)="onMouseUp(carouselRef, car.id)"
+              (mousemove)="onMouseMove($event, carouselRef, car.id)"
+            >
+              <div class="custom-slide-item" *ngFor="let img of getImagesArray(car.images)">
+                <img [src]="img" [alt]="car.model" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-dots" *ngIf="getImagesArray(car.images).length > 1">
+            <span
+              *ngFor="let img of getImagesArray(car.images); let i = index"
+              class="dot"
+              [class.active]="(activeIndices && activeIndices[car.id || 0]) === i"
+              (click)="goToSlide(carouselRef, i, car.id); $event.stopPropagation()"
+            >
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <h5 class="car-model mb-0">{{ car.model }}</h5>
+            <span class="car-meta"
+              >{{ car.year }} · {{ car.mileage | number: '1.0-0' : 'pt-BR' }} km</span
+            >
+          </div>
+
+          <p class="car-version text-muted mb-3">{{ car.version }}</p>
+
+          <div class="car-location d-flex align-items-center gap-1 mb-4">
+            <i class="bi bi-geo-alt-fill text-muted"></i>
+            <span>{{ car.store?.name }}</span>
+          </div>
+
+          <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+            <h4 class="car-price mb-0">R$ {{ car.price | number: '1.2-2' : 'pt-BR' }}</h4>
+            <div class="d-flex gap-2">
+              <button
+                (click)="onEditVehicle(car)"
+                class="btn btn-action-settings"
+                title="Editar ou Excluir"
+              >
+                <i class="bi bi-gear"></i>
+              </button>
+              <button class="btn btn-buy"><i class="bi bi-cart3 me-1"></i> Comprar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
