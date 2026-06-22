@@ -1,0 +1,83 @@
+.test-container {
+  padding: 40px;
+  font-family: sans-serif;
+  max-width: 400px;
+  margin: 0 auto;
+
+  h2 {
+    color: #212529;
+    margin-bottom: 4px;
+  }
+  p {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+}
+
+.carousel-box {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.custom-slider {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important; // 🚀 CRÍTICO: Não deixa as fotos quebrarem para baixo
+  width: 100% !important;
+  height: 220px !important;
+  overflow-x: scroll !important; // Habilita a rolagem horizontal ativa
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  gap: 12px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-slide-item {
+  display: inline-block !important; // 🚀 ALTERADO: Garante o comportamento em linha contínua
+  position: relative !important;
+  flex-shrink: 0 !important; // 🚀 CRÍTICO: Impede que o flexbox esmague as imagens
+  width: calc(100% - 24px) !important;
+  min-width: calc(100% - 24px) !important;
+  height: 100% !important;
+  scroll-snap-align: start !important;
+
+  img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 12px;
+    display: block;
+    user-select: none !important;
+    -webkit-user-drag: none !important;
+  }
+}
+
+.test-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.active {
+      background-color: #00664f;
+    }
+  }
+}

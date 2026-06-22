@@ -1,0 +1,312 @@
+$primary-green: #00664f;
+$dark-green: #004d3c;
+$text-dark: #212529;
+
+// Estrutura base e efeito de desfoque no fundo do modal
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.modal-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto; // Suporte a rolagem para telas menores
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #1e293b;
+    }
+  }
+}
+
+// Customização dos campos baseada no protótipo do Figma
+.font-semibold {
+  font-weight: 600;
+}
+
+.form-label {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background-color: #ffffff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-green;
+    box-shadow: 0 0 0 3px rgba(0, 102, 79, 0.1);
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+// Área de Drag and Drop para upload de imagens
+.upload-container {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background-color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:hover,
+  &.drag-over {
+    border-color: $primary-green;
+    background-color: #f0fdf4;
+  }
+
+  .upload-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background-color: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: background-color 0.2s;
+
+    .upload-icon {
+      font-size: 20px;
+      color: #64748b;
+    }
+  }
+
+  &:hover .upload-icon-wrapper,
+  &.drag-over .upload-icon-wrapper {
+    background-color: rgba(0, 102, 79, 0.1);
+    .upload-icon {
+      color: $primary-green;
+    }
+  }
+
+  .upload-text {
+    font-size: 14px;
+    color: #475569;
+    margin: 0 0 4px 0;
+
+    .text-link {
+      color: #00664f;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  }
+
+  .upload-subtext {
+    font-size: 11px;
+    color: #94a3b8;
+  }
+}
+
+// Grid de miniaturas para visualização dos arquivos anexados
+.thumbnails-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+
+  .thumbnail-item {
+    width: 84px;
+    height: 84px;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f1f5f9;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition:
+      transform 0.2s,
+      opacity 0.2s ease-in-out;
+    animation: fadeIn 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      object-fit: cover !important;
+      display: block;
+    }
+
+    .btn-remove-thumb {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(239, 68, 68, 0.9);
+      color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition:
+        background-color 0.2s,
+        transform 0.1s;
+      z-index: 5;
+
+      &:hover {
+        background: rgb(220, 38, 38);
+        transform: scale(1.1);
+      }
+    }
+
+    .badge-index {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(0, 102, 79, 0.85);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      backdrop-filter: blur(1px);
+      z-index: 4;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Alinhamento e estilização das ações do rodapé
+.modal-footer {
+  width: 100%;
+
+  .btn {
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-cancel {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+
+    &:hover {
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+  }
+
+  .btn-save {
+    background-color: $primary-green;
+    color: #ffffff;
+    border: none;
+
+    &:hover:not(:disabled) {
+      background-color: $dark-green;
+      box-shadow: 0 4px 12px rgba(0, 102, 79, 0.2);
+    }
+
+    &:disabled {
+      background-color: rgba(0, 102, 79, 0.25);
+      color: rgba(255, 255, 255, 0.7);
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-delete {
+    background-color: #ef4444;
+    color: #fee2e2;
+    border: 1px solid #fee2e2;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #fef2f2;
+      color: #dc2626;
+      border-color: #fca5a5;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
+    }
+  }
+}

@@ -1,0 +1,183 @@
+$primary-green: #00664f;
+$bg-light: #f4f6f5;
+$active-green-bg: #f0f5f3;
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #e9ecef;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 32px 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  // Bordas arredondadas à direita seguindo a identidade visual do Figma
+  border-top-right-radius: 32px;
+  border-bottom-right-radius: 32px;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.03);
+
+  // Modificadores para recolhimento estrutural do menu
+  &.collapsed {
+    width: 88px;
+    padding: 32px 12px;
+
+    .sidebar-header .logo-container {
+      justify-content: center;
+      padding-left: 0;
+    }
+
+    .sidebar-menu .menu-item {
+      justify-content: center;
+      padding: 14px 0;
+    }
+
+    .menu-label,
+    .logo-text,
+    .item-text,
+    .arrow-indicator {
+      display: none !important;
+    }
+  }
+
+  // Botão flutuante centralizado no eixo vertical e metade projetado para fora da borda
+  .toggle-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: -16px;
+    width: 32px;
+    height: 32px;
+    background-color: #ffffff;
+    border: 3px solid #dce6e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6c757d;
+    transition: all 0.2s ease;
+    z-index: 1010;
+
+    &:hover {
+      background-color: $primary-green;
+      color: #ffffff;
+      border-color: $primary-green;
+      transform: translateY(-50%) scale(1.1);
+    }
+  }
+
+  // Comportamento e proporção das marcas institucional (Aberta/Fechada)
+  .sidebar-header {
+    margin-bottom: 48px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      height: 50px;
+      padding-left: 8px;
+
+      .logo-collapsed {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .logo-expanded {
+        max-width: 180px;
+        height: auto;
+        max-height: 45px;
+        object-fit: contain;
+        display: block;
+        transition: opacity 0.2s ease-in-out;
+      }
+    }
+  }
+
+  // Configuração dos itens de navegação
+  .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    .menu-item-wrapper {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .arrow-indicator {
+      position: absolute;
+      left: -6px;
+      color: #6c757d;
+      font-size: 10px;
+    }
+
+    .menu-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #adb5bd;
+      letter-spacing: 1px;
+      padding-left: 12px;
+      margin-bottom: 4px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+
+      i {
+        font-size: 20px;
+      }
+
+      .item-text {
+        font-weight: 500;
+        font-size: 15px;
+      }
+
+      &.active {
+        background-color: $active-green-bg;
+        color: $primary-green;
+
+        .item-text {
+          font-weight: 600;
+        }
+      }
+
+      &:hover:not(.active) {
+        background-color: $bg-light;
+        color: #212529;
+      }
+    }
+  }
+
+  // Posicionamento automático das ações do rodapé (Perfil/Sair) na base da tela
+  .sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+}
